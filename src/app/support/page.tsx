@@ -93,24 +93,17 @@ export default function SupportPage() {
                   <TabsContent value="mpesa">
                     <div className="space-y-4 py-4">
                       <p className="text-sm text-muted-foreground">
-                        Use our Paybill or Till number to give through M-Pesa.
+                        Enter your M-Pesa phone number and the amount you wish to donate. You will receive a prompt on your phone to complete the payment.
                       </p>
-                      <div className="space-y-1">
-                        <p>
-                          <span className="font-semibold">Paybill: </span>
-                          247247
-                        </p>
-                        <p>
-                          <span className="font-semibold">Account: </span>
-                          TITHE
-                        </p>
+                      <div className="space-y-2">
+                         <Label htmlFor="mpesa-phone">Phone Number</Label>
+                         <Input id="mpesa-phone" placeholder="0712345678" />
                       </div>
-                       <div className="space-y-1">
-                        <p>
-                          <span className="font-semibold">Till Number: </span>
-                          123456
-                        </p>
+                      <div className="space-y-2">
+                         <Label htmlFor="mpesa-amount">Amount (KES)</Label>
+                         <Input id="mpesa-amount" type="number" placeholder="1000" />
                       </div>
+                      <Button className="w-full">Proceed to Pay</Button>
                     </div>
                   </TabsContent>
                   <TabsContent value="card">
