@@ -22,19 +22,21 @@ export function Header() {
             Fatima Connect
           </span>
         </Link>
-        <nav className="hidden gap-6 text-sm md:flex">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={cn(
-                'transition-colors hover:text-foreground/80',
-                pathname === link.href ? 'text-foreground' : 'text-foreground/60'
-              )}
-            >
-              {link.label}
-            </Link>
-          ))}
+        <nav className="hidden flex-1 text-sm md:flex">
+          <div className="flex w-full items-center justify-around">
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={cn(
+                  'transition-colors hover:text-foreground/80',
+                  pathname === link.href ? 'text-foreground' : 'text-foreground/60'
+                )}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
         </nav>
         <div className="flex flex-1 items-center justify-end md:hidden">
           <Sheet open={isSheetOpen} onOpenChange={setSheetOpen}>
