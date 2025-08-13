@@ -35,23 +35,19 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import {
-  communities as initialCommunities,
-  teamMembers as initialTeamMembers,
-} from '@/lib/data';
-import { PlusCircle, Edit, Trash2, LogOut } from 'lucide-react';
+import { PlusCircle, Edit, Trash2, LogOut, Users } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { Skeleton } from '@/components/ui/skeleton';
 
 export default function AdminDashboard() {
   const router = useRouter();
   const [events, setEvents] = useState<Event[]>([]);
-  const [communities, setCommunities] = useState<Community[]>(initialCommunities);
-  const [teamMembers, setTeamMembers] = useState<TeamMember[]>(initialTeamMembers);
+  const [communities, setCommunities] = useState<Community[]>([]);
+  const [teamMembers, setTeamMembers] = useState<TeamMember[]>([]);
   const [loading, setLoading] = useState({
     events: true,
-    communities: false, // Will set to true when fetching from Firestore
-    team: false, // Will set to true when fetching from Firestore
+    communities: true,
+    team: true,
   });
 
   useEffect(() => {
@@ -68,8 +64,59 @@ export default function AdminDashboard() {
       }
     };
 
+    const fetchCommunities = async () => {
+      setLoading(prev => ({ ...prev, communities: true }));
+      try {
+        const querySnapshot = await getDocs(collection(db, "communities"));
+        const communitiesData = querySnapshot.docs.map(doc => {
+          const data = doc.data();
+          return {
+            id: doc.id,
+            Name: data.Name,
+            Description: data.Description,
+            Location: data.Location,
+            Leader: data.Leader,
+            Phone: data.Phone,
+            icon: Users,
+            image: '',
+            aiHint: '',
+          }
+        }) as Community[];
+        setCommunities(communitiesData);
+      } catch (error) {
+        console.error("Error fetching communities: ", error);
+      } finally {
+        setLoading(prev => ({ ...prev, communities: false }));
+      }
+    };
+
+    const fetchTeamMembers = async () => {
+      setLoading(prev => ({ ...prev, team: true }));
+      try {
+        const querySnapshot = await getDocs(collection(db, "team"));
+        const teamData = querySnapshot.docs.map(doc => {
+          const data = doc.data();
+          return {
+             id: doc.id,
+            Name: data.Name || 'N/A',
+            Title: data.Title,
+            Description: data.Description,
+            avatar: (data.Name || '').split(' ').map((n:string) => n[0]).join(''),
+            imageUrl: '',
+            aiHint: '',
+          }
+        }) as TeamMember[];
+        setTeamMembers(teamData);
+      } catch (error) {
+        console.error("Error fetching team members: ", error);
+      } finally {
+        setLoading(prev => ({ ...prev, team: false }));
+      }
+    };
+
     fetchEvents();
-    // We will fetch communities and team members in a similar way
+    fetchCommunities();
+    fetchTeamMembers();
   }, []);
 
 
@@ -124,23 +171,21 @@ export default function AdminDashboard() {
                     <TableRow>
                       <TableHead>Title</TableHead>
                       <TableHead>Date</TableHead>
-                      <TableHead>Location</TableHead>
                       <TableHead>Actions</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {loading.events ? (
                       <TableRow>
-                        <TableCell colSpan={4} className="h-24 text-center">
+                        <TableCell colSpan={3} className="h-24 text-center">
                           <Skeleton className="h-8 w-full" />
                         </TableCell>
                       </TableRow>
                     ) : (
                       events.map((event) => (
                         <TableRow key={event.id}>
-                          <TableCell>{event.title}</TableCell>
-                          <TableCell>{event.date}</TableCell>
-                          <TableCell>{event.location}</TableCell>
+                          <TableCell>{event.Title}</TableCell>
+                          <TableCell>{event.Date}</TableCell>
                           <TableCell className="flex gap-2">
                             <Button variant="outline" size="icon">
                               <Edit className="h-4 w-4" />
@@ -190,26 +235,34 @@ export default function AdminDashboard() {
                     <TableRow>
                       <TableHead>Name</TableHead>
                       <TableHead>Leader</TableHead>
-                      <TableHead>Locality</TableHead>
+                      <TableHead>Location</TableHead>
                       <TableHead>Actions</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {communities.map((community, index) => (
-                      <TableRow key={index}>
-                        <TableCell>{community.name}</TableCell>
-                        <TableCell>{community.leaderName}</TableCell>
-                        <TableCell>{community.locality}</TableCell>
-                         <TableCell className="flex gap-2">
-                          <Button variant="outline" size="icon">
-                            <Edit className="h-4 w-4" />
-                          </Button>
-                          <Button variant="destructive" size="icon">
-                            <Trash2 className="h-4 w-4" />
-                          </Button>
+                     {loading.communities ? (
+                      <TableRow>
+                        <TableCell colSpan={4} className="h-24 text-center">
+                           <Skeleton className="h-8 w-full" />
                         </TableCell>
                       </TableRow>
-                    ))}
+                    ) : (
+                      communities.map((community) => (
+                        <TableRow key={community.id}>
+                          <TableCell>{community.Name}</TableCell>
+                          <TableCell>{community.Leader}</TableCell>
+                          <TableCell>{community.Location}</TableCell>
+                           <TableCell className="flex gap-2">
+                            <Button variant="outline" size="icon">
+                              <Edit className="h-4 w-4" />
+                            </Button>
+                            <Button variant="destructive" size="icon">
+                              <Trash2 className="h-4 w-4" />
+                            </Button>
+                          </TableCell>
+                        </TableRow>
+                      ))
+                    )}
                   </TableBody>
                 </Table>
               </CardContent>
@@ -252,20 +305,28 @@ export default function AdminDashboard() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {teamMembers.map((member, index) => (
-                      <TableRow key={index}>
-                        <TableCell>{member.name}</TableCell>
-                        <TableCell>{member.role}</TableCell>
-                        <TableCell className="flex gap-2">
-                          <Button variant="outline" size="icon">
-                            <Edit className="h-4 w-4" />
-                          </Button>
-                          <Button variant="destructive" size="icon">
-                            <Trash2 className="h-4 w-4" />
-                          </Button>
+                    {loading.team ? (
+                       <TableRow>
+                        <TableCell colSpan={3} className="h-24 text-center">
+                           <Skeleton className="h-8 w-full" />
                         </TableCell>
                       </TableRow>
-                    ))}
+                    ) : (
+                      teamMembers.map((member) => (
+                        <TableRow key={member.id}>
+                          <TableCell>{member.Name}</TableCell>
+                          <TableCell>{member.Title}</TableCell>
+                          <TableCell className="flex gap-2">
+                            <Button variant="outline" size="icon">
+                              <Edit className="h-4 w-4" />
+                            </Button>
+                            <Button variant="destructive" size="icon">
+                              <Trash2 className="h-4 w-4" />
+                            </Button>
+                          </TableCell>
+                        </TableRow>
+                      ))
+                    )}
                   </TableBody>
                 </Table>
               </CardContent>

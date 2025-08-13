@@ -132,40 +132,26 @@ export default function Home() {
                       <Skeleton className="h-4 w-full mb-2" />
                       <Skeleton className="h-4 w-5/6" />
                     </CardContent>
-                    <CardFooter>
-                       <Skeleton className="h-10 w-28" />
-                    </CardFooter>
                   </Card>
                 ))
               ) : (
                 upcomingEvents.map((event) => (
                   <Card key={event.id} className="flex flex-col overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105">
                     <div className="relative h-56 w-full">
-                      <Image src={event.image} alt={event.title} layout="fill" objectFit="cover" data-ai-hint={event.aiHint} />
+                      <Image src={event.image || `https://placehold.co/600x400.png`} alt={event.Title} layout="fill" objectFit="cover" data-ai-hint={event.aiHint || 'church event'} />
                     </div>
                     <CardHeader>
-                      <CardTitle className="font-headline text-2xl">{event.title}</CardTitle>
+                      <CardTitle className="font-headline text-2xl">{event.Title}</CardTitle>
                     </CardHeader>
                     <CardContent className="flex-grow">
-                      <p className="text-muted-foreground font-body mb-4">{event.description}</p>
+                      <p className="text-muted-foreground font-body mb-4">{event.Description}</p>
                        <div className="space-y-2 text-sm text-foreground">
                         <div className="flex items-center">
                           <Calendar className="mr-2 h-4 w-4 text-primary" />
-                          <span>{event.date}</span>
-                        </div>
-                        <div className="flex items-center">
-                          <Clock className="mr-2 h-4 w-4 text-primary" />
-                          <span>{event.time}</span>
+                          <span>{event.Date}</span>
                         </div>
                       </div>
                     </CardContent>
-                    <CardFooter>
-                      <Button asChild variant="outline">
-                        <Link href="/events">
-                          Learn More
-                        </Link>
-                      </Button>
-                    </CardFooter>
                   </Card>
                 ))
               )}
