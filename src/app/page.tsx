@@ -153,21 +153,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-16 md:py-24">
-        <div className="container">
-          <Card className="shadow-lg">
-            <CardHeader className="text-center">
-              <CardTitle className="text-3xl md:text-4xl font-headline">Find Your Place in Our Parish</CardTitle>
-              <CardDescription className="text-md md:text-lg">
-                Discover events, communities, and resources tailored just for you. Let our AI guide you to where you can best connect and grow in your faith.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <PersonalizedContent />
-            </CardContent>
-          </Card>
-        </div>
-      </section>
     </div>
   );
 }
