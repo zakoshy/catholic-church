@@ -2,7 +2,6 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import Image from 'next/image';
 import Link from 'next/link';
-import { PersonalizedContent } from '@/components/personalized-content';
 import { ArrowRight, Calendar, Clock, MapPin, Church, HandHeart, BookOpen } from 'lucide-react';
 import { events as allEvents } from './events/page';
 
@@ -28,18 +27,6 @@ export default function Home() {
           <p className="mt-4 max-w-2xl text-lg md:text-xl font-body">
             Welcome to our vibrant faith community.
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Button asChild size="lg" className="font-body">
-              <Link href="/events">
-                View All Events <ArrowRight className="ml-2 h-5 w-5" />
-              </Link>
-            </Button>
-            <Button asChild size="lg" variant="secondary" className="font-body">
-              <Link href="/contact">
-                Contact Us
-              </Link>
-            </Button>
-          </div>
         </div>
       </section>
 
