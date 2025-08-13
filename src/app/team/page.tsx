@@ -1,50 +1,7 @@
+
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-
-const teamMembers = [
-  {
-    name: "Fr. John Doe",
-    role: "Parish Priest",
-    avatar: "JD",
-    imageUrl: "https://placehold.co/100x100.png",
-    aiHint: "priest portrait"
-  },
-  {
-    name: "Fr. Peter Pan",
-    role: "Assistant Priest",
-    avatar: "PP",
-    imageUrl: "https://placehold.co/100x100.png",
-    aiHint: "priest smiling"
-  },
-  {
-    name: "Jane Smith",
-    role: "Parish Secretary",
-    avatar: "JS",
-    imageUrl: "https://placehold.co/100x100.png",
-    aiHint: "woman portrait"
-  },
-  {
-    name: "Michael Brown",
-    role: "Youth Coordinator",
-    avatar: "MB",
-    imageUrl: "https://placehold.co/100x100.png",
-    aiHint: "man portrait"
-  },
-  {
-    name: "Emily White",
-    role: "Music Director",
-    avatar: "EW",
-    imageUrl: "https://placehold.co/100x100.png",
-    aiHint: "woman professional"
-  },
-  {
-    name: "David Green",
-    role: "Finance Committee Chair",
-    avatar: "DG",
-    imageUrl: "https://placehold.co/100x100.png",
-    aiHint: "man professional"
-  },
-];
+import { teamMembers } from "@/lib/data";
 
 export default function TeamPage() {
   return (

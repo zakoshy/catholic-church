@@ -1,9 +1,10 @@
+
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Calendar, Clock, MapPin, Church, HandHeart, BookOpen } from 'lucide-react';
-import { events as allEvents } from './events/page';
+import { events as allEvents } from '@/lib/data';
 
 const upcomingEvents = allEvents.slice(0, 3);
 
@@ -125,6 +126,13 @@ export default function Home() {
                 </CardFooter>
               </Card>
             ))}
+          </div>
+           <div className="mt-12 text-center">
+            <Button asChild size="lg">
+              <Link href="/events">
+                View All Events <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
+            </Button>
           </div>
         </div>
       </section>

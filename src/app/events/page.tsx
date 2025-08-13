@@ -1,46 +1,9 @@
+
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { Calendar, Clock, MapPin } from "lucide-react";
-
-export const events = [
-  {
-    title: "Annual Parish Fundraiser",
-    date: "August 24, 2024",
-    time: "10:00 AM - 4:00 PM",
-    location: "Church Grounds",
-    description: "Join us for a day of fun, food, and fellowship to support our church's ministries and projects. All are welcome!",
-    image: "https://placehold.co/600x400.png",
-    aiHint: "community fundraiser"
-  },
-  {
-    title: "Youth Ministry Kick-off",
-    date: "September 1, 2024",
-    time: "6:00 PM",
-    location: "Parish Hall",
-    description: "An exciting start to the new year for our youth group! Games, worship, and planning for the year ahead.",
-    image: "https://placehold.co/600x400.png",
-    aiHint: "youth group"
-  },
-  {
-    title: "Feast of Our Lady of Fatima",
-    date: "October 13, 2024",
-    time: "9:00 AM Mass",
-    location: "Main Church",
-    description: "Celebrate our patron saint's feast day with a special mass and procession. A blessed day for our entire community.",
-    image: "https://placehold.co/600x400.png",
-    aiHint: "religious festival"
-  },
-  {
-    title: "Advent Retreat",
-    date: "December 7, 2024",
-    time: "9:00 AM - 1:00 PM",
-    location: "St. Joseph's Center",
-    description: "Prepare your hearts for Christmas with a morning of prayer, reflection, and spiritual guidance.",
-    image: "https://placehold.co/600x400.png",
-    aiHint: "spiritual retreat"
-  },
-];
+import { events } from '@/lib/data';
 
 export default function EventsPage() {
   return (

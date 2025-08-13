@@ -10,8 +10,9 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
-import { Church, KeyRound, Eye, EyeOff } from 'lucide-react';
+import { Church, KeyRound, Eye, EyeOff, Loader2 } from 'lucide-react';
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 
 const formSchema = z.object({
   email: z.string().email('Please enter a valid email address.'),
@@ -20,6 +21,7 @@ const formSchema = z.object({
 
 export default function AdminLoginPage() {
   const { toast } = useToast();
+  const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   
@@ -38,8 +40,7 @@ export default function AdminLoginPage() {
         title: 'Login Successful',
         description: 'Redirecting to dashboard...',
       });
-      setIsLoading(false);
-      // In a real app, you would redirect here: router.push('/admin/dashboard')
+      router.push('/admin/dashboard');
     }, 1500);
   }
 
@@ -110,6 +111,7 @@ export default function AdminLoginPage() {
                 )}
               />
               <Button type="submit" className="w-full" disabled={isLoading}>
+                {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 {isLoading ? 'Signing In...' : 'Sign In'}
               </Button>
             </form>

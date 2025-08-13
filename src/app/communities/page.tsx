@@ -1,74 +1,13 @@
+
 'use client';
 
 import { useState, useMemo } from "react";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import { Users, Music, Heart, Phone, User, MapPin, Search } from "lucide-react";
+import { Phone, User, MapPin, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
-
-const communities = [
-  {
-    name: "St. Cecilia Choir",
-    description: "Lifting our voices in praise and leading the congregation in song during Mass and special events.",
-    icon: Music,
-    image: "https://placehold.co/600x400.png",
-    aiHint: "church choir",
-    locality: "Kongowea",
-    leaderName: "Emily White",
-    leaderPhone: "(254) 701-111-111",
-  },
-  {
-    name: "Catholic Men Association",
-    description: "A brotherhood dedicated to spiritual growth, service to the parish, and supporting one another in faith.",
-    icon: Users,
-    image: "https://placehold.co/600x400.png",
-    aiHint: "mens group",
-    locality: "Nyali",
-    leaderName: "David Green",
-    leaderPhone: "(254) 702-222-222",
-  },
-  {
-    name: "St. Monica Catholic Women Org",
-    description: "A community of women fostering spiritual growth, friendship, and service within the church and beyond.",
-    icon: Users,
-    image: "https://placehold.co/600x400.png",
-    aiHint: "womens group",
-    locality: "Kisauni",
-    leaderName: "Jane Smith",
-    leaderPhone: "(254) 703-333-333",
-  },
-  {
-    name: "Youth Ministry (CYA)",
-    description: "Engaging our young people with faith-filled activities, discussions, and opportunities to serve.",
-    icon: Users,
-    image: "https://placehold.co/600x400.png",
-    aiHint: "youth group meeting",
-    locality: "Kongowea",
-    leaderName: "Michael Brown",
-    leaderPhone: "(254) 704-444-444",
-  },
-  {
-    name: "Community Service Group",
-    description: "Putting our faith into action by serving the needs of the poor and marginalized in our local area.",
-    icon: Heart,
-    image: "https://placehold.co/600x400.png",
-    aiHint: "volunteers working",
-    locality: "Tudor",
-    leaderName: "Peter Jones",
-    leaderPhone: "(254) 705-555-555",
-  },
-   {
-    name: "Bible Study Group",
-    description: "Deepen your understanding of Sacred Scripture through weekly readings, reflection, and group discussion.",
-    icon: Users,
-    image: "https://placehold.co/600x400.png",
-    aiHint: "bible study",
-    locality: "Bamburi",
-    leaderName: "Mary Anne",
-    leaderPhone: "(254) 706-666-666",
-  },
-];
+import { communities } from '@/lib/data';
 
 export default function CommunitiesPage() {
   const [searchTerm, setSearchTerm] = useState("");
