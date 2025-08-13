@@ -4,7 +4,6 @@
 import { useState, useMemo, useEffect } from "react";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import Image from "next/image";
 import { Phone, User, MapPin, Search, Users } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { collection, getDocs } from "firebase/firestore";
@@ -31,8 +30,6 @@ export default function CommunitiesPage() {
             Leader: data.Leader,
             Phone: data.Phone,
             icon: Users, // Default icon
-            image: `https://placehold.co/600x400.png`,
-            aiHint: 'community group',
           }
         }) as Community[];
         setCommunities(communitiesData);
@@ -83,7 +80,6 @@ export default function CommunitiesPage() {
         {loading ? (
           Array.from({ length: 3 }).map((_, index) => (
              <Card key={index} className="flex flex-col overflow-hidden shadow-lg">
-              <Skeleton className="h-56 w-full" />
               <CardHeader>
                 <Skeleton className="h-8 w-3/4" />
                 <Skeleton className="h-4 w-1/2" />
@@ -100,9 +96,6 @@ export default function CommunitiesPage() {
         ) : (
           filteredCommunities.map((community) => (
             <Card key={community.id} className="flex flex-col overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105">
-              <div className="relative h-56 w-full">
-                 <Image src={community.image} alt={community.Name} layout="fill" objectFit="cover" data-ai-hint={community.aiHint}/>
-              </div>
               <CardHeader className="flex-row items-start gap-4">
                 <div className="flex-shrink-0">
                   <span className="inline-flex rounded-lg bg-primary/10 p-3 text-primary">

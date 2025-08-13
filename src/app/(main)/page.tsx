@@ -6,11 +6,11 @@ import { collection, getDocs, limit, query } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import type { Event } from '@/lib/types';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
-import Image from 'next/image';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Link from 'next/link';
-import { ArrowRight, Calendar, Clock, MapPin, Church, HandHeart, BookOpen } from 'lucide-react';
+import { ArrowRight, Calendar, BookOpen } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
+import Image from 'next/image';
 
 
 export default function Home() {
@@ -124,7 +124,6 @@ export default function Home() {
              {loading ? (
                 Array.from({ length: 3 }).map((_, index) => (
                   <Card key={index} className="flex flex-col overflow-hidden shadow-lg">
-                    <Skeleton className="h-56 w-full" />
                     <CardHeader>
                       <Skeleton className="h-8 w-3/4" />
                     </CardHeader>
@@ -137,9 +136,6 @@ export default function Home() {
               ) : (
                 upcomingEvents.map((event) => (
                   <Card key={event.id} className="flex flex-col overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105">
-                    <div className="relative h-56 w-full">
-                      <Image src={event.image || `https://placehold.co/600x400.png`} alt={event.Title} layout="fill" objectFit="cover" data-ai-hint={event.aiHint || 'church event'} />
-                    </div>
                     <CardHeader>
                       <CardTitle className="font-headline text-2xl">{event.Title}</CardTitle>
                     </CardHeader>

@@ -9,8 +9,6 @@ export interface Event {
   // The following fields are not in the new schema, but kept for potential future use.
   // They will be handled gracefully in the UI.
   Location?: string;
-  image?: string;
-  aiHint?: string;
 }
 
 export interface Community {
@@ -22,8 +20,6 @@ export interface Community {
   Phone: string;
   // These fields are from the old structure and will be provided with defaults.
   icon: LucideIcon;
-  image: string;
-  aiHint: string;
 }
 
 export interface TeamMember {
