@@ -1,7 +1,10 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { collection, getDocs } from 'firebase/firestore';
+import { db } from '@/lib/firebase';
+import type { Event, Community, TeamMember } from '@/lib/types';
 import {
   Table,
   TableBody,
@@ -33,21 +36,42 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
-  events as initialEvents,
   communities as initialCommunities,
   teamMembers as initialTeamMembers,
 } from '@/lib/data';
 import { PlusCircle, Edit, Trash2, LogOut } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function AdminDashboard() {
   const router = useRouter();
-  const [events, setEvents] = useState(initialEvents);
-  const [communities, setCommunities] = useState(initialCommunities);
-  const [teamMembers, setTeamMembers] = useState(initialTeamMembers);
+  const [events, setEvents] = useState<Event[]>([]);
+  const [communities, setCommunities] = useState<Community[]>(initialCommunities);
+  const [teamMembers, setTeamMembers] = useState<TeamMember[]>(initialTeamMembers);
+  const [loading, setLoading] = useState({
+    events: true,
+    communities: false, // Will set to true when fetching from Firestore
+    team: false, // Will set to true when fetching from Firestore
+  });
 
-  // In a real application, these state modifications would be
-  // replaced with API calls to a backend service.
+  useEffect(() => {
+    const fetchEvents = async () => {
+      setLoading(prev => ({ ...prev, events: true }));
+      try {
+        const querySnapshot = await getDocs(collection(db, "events"));
+        const eventsData = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })) as Event[];
+        setEvents(eventsData);
+      } catch (error) {
+        console.error("Error fetching events: ", error);
+      } finally {
+        setLoading(prev => ({ ...prev, events: false }));
+      }
+    };
+
+    fetchEvents();
+    // We will fetch communities and team members in a similar way
+  }, []);
+
 
   return (
     <div className="flex min-h-screen w-full flex-col bg-muted/40">
@@ -105,21 +129,29 @@ export default function AdminDashboard() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {events.map((event, index) => (
-                      <TableRow key={index}>
-                        <TableCell>{event.title}</TableCell>
-                        <TableCell>{event.date}</TableCell>
-                        <TableCell>{event.location}</TableCell>
-                        <TableCell className="flex gap-2">
-                          <Button variant="outline" size="icon">
-                            <Edit className="h-4 w-4" />
-                          </Button>
-                          <Button variant="destructive" size="icon">
-                            <Trash2 className="h-4 w-4" />
-                          </Button>
+                    {loading.events ? (
+                      <TableRow>
+                        <TableCell colSpan={4} className="h-24 text-center">
+                          <Skeleton className="h-8 w-full" />
                         </TableCell>
                       </TableRow>
-                    ))}
+                    ) : (
+                      events.map((event) => (
+                        <TableRow key={event.id}>
+                          <TableCell>{event.title}</TableCell>
+                          <TableCell>{event.date}</TableCell>
+                          <TableCell>{event.location}</TableCell>
+                          <TableCell className="flex gap-2">
+                            <Button variant="outline" size="icon">
+                              <Edit className="h-4 w-4" />
+                            </Button>
+                            <Button variant="destructive" size="icon">
+                              <Trash2 className="h-4 w-4" />
+                            </Button>
+                          </TableCell>
+                        </TableRow>
+                      ))
+                    )}
                   </TableBody>
                 </Table>
               </CardContent>

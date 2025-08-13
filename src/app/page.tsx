@@ -1,14 +1,39 @@
 
+'use client';
+
+import { useEffect, useState } from 'react';
+import { collection, getDocs, limit, query } from 'firebase/firestore';
+import { db } from '@/lib/firebase';
+import type { Event } from '@/lib/types';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Calendar, Clock, MapPin, Church, HandHeart, BookOpen } from 'lucide-react';
-import { events as allEvents } from '@/lib/data';
+import { Skeleton } from '@/components/ui/skeleton';
 
-const upcomingEvents = allEvents.slice(0, 3);
 
 export default function Home() {
+  const [upcomingEvents, setUpcomingEvents] = useState<Event[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchUpcomingEvents = async () => {
+      try {
+        const q = query(collection(db, "events"), limit(3));
+        const querySnapshot = await getDocs(q);
+        const eventsData = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })) as Event[];
+        setUpcomingEvents(eventsData);
+      } catch (error) {
+        console.error("Error fetching upcoming events: ", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchUpcomingEvents();
+  }, []);
+
   return (
     <div className="flex flex-col">
       <section className="relative h-[60vh] min-h-[400px] w-full">
@@ -96,36 +121,54 @@ export default function Home() {
             </p>
           </div>
           <div className="grid gap-8 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-            {upcomingEvents.map((event, index) => (
-              <Card key={index} className="flex flex-col overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105">
-                <div className="relative h-56 w-full">
-                  <Image src={event.image} alt={event.title} layout="fill" objectFit="cover" data-ai-hint={event.aiHint} />
-                </div>
-                <CardHeader>
-                  <CardTitle className="font-headline text-2xl">{event.title}</CardTitle>
-                </CardHeader>
-                <CardContent className="flex-grow">
-                  <p className="text-muted-foreground font-body mb-4">{event.description}</p>
-                   <div className="space-y-2 text-sm text-foreground">
-                    <div className="flex items-center">
-                      <Calendar className="mr-2 h-4 w-4 text-primary" />
-                      <span>{event.date}</span>
+             {loading ? (
+                Array.from({ length: 3 }).map((_, index) => (
+                  <Card key={index} className="flex flex-col overflow-hidden shadow-lg">
+                    <Skeleton className="h-56 w-full" />
+                    <CardHeader>
+                      <Skeleton className="h-8 w-3/4" />
+                    </CardHeader>
+                    <CardContent>
+                      <Skeleton className="h-4 w-full mb-2" />
+                      <Skeleton className="h-4 w-5/6" />
+                    </CardContent>
+                    <CardFooter>
+                       <Skeleton className="h-10 w-28" />
+                    </CardFooter>
+                  </Card>
+                ))
+              ) : (
+                upcomingEvents.map((event) => (
+                  <Card key={event.id} className="flex flex-col overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105">
+                    <div className="relative h-56 w-full">
+                      <Image src={event.image} alt={event.title} layout="fill" objectFit="cover" data-ai-hint={event.aiHint} />
                     </div>
-                    <div className="flex items-center">
-                      <Clock className="mr-2 h-4 w-4 text-primary" />
-                      <span>{event.time}</span>
-                    </div>
-                  </div>
-                </CardContent>
-                <CardFooter>
-                  <Button asChild variant="outline">
-                    <Link href="/events">
-                      Learn More
-                    </Link>
-                  </Button>
-                </CardFooter>
-              </Card>
-            ))}
+                    <CardHeader>
+                      <CardTitle className="font-headline text-2xl">{event.title}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="flex-grow">
+                      <p className="text-muted-foreground font-body mb-4">{event.description}</p>
+                       <div className="space-y-2 text-sm text-foreground">
+                        <div className="flex items-center">
+                          <Calendar className="mr-2 h-4 w-4 text-primary" />
+                          <span>{event.date}</span>
+                        </div>
+                        <div className="flex items-center">
+                          <Clock className="mr-2 h-4 w-4 text-primary" />
+                          <span>{event.time}</span>
+                        </div>
+                      </div>
+                    </CardContent>
+                    <CardFooter>
+                      <Button asChild variant="outline">
+                        <Link href="/events">
+                          Learn More
+                        </Link>
+                      </Button>
+                    </CardFooter>
+                  </Card>
+                ))
+              )}
           </div>
            <div className="mt-12 text-center">
             <Button asChild size="lg">
