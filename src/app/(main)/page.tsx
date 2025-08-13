@@ -38,12 +38,12 @@ export default function Home() {
     <div className="flex flex-col">
       <section className="relative h-[60vh] min-h-[400px] w-full">
         <Image
-          src="https://placehold.co/1600x900.png"
+          src="/kongowea1.jpg"
           alt="Our Lady of Fatima Church"
           layout="fill"
           objectFit="cover"
           className="z-0"
-          data-ai-hint="church interior"
+          priority
         />
         <div className="absolute inset-0 bg-primary/60" />
         <div className="relative z-10 flex h-full flex-col items-center justify-center text-center text-primary-foreground">
