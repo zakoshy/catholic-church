@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { Calendar, Clock, MapPin } from "lucide-react";
 
-const events = [
+export const events = [
   {
     title: "Annual Parish Fundraiser",
     date: "August 24, 2024",

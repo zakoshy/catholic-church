@@ -1,9 +1,12 @@
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import Image from 'next/image';
 import Link from 'next/link';
 import { PersonalizedContent } from '@/components/personalized-content';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Calendar, Clock, MapPin, Church, HandHeart, BookOpen } from 'lucide-react';
+import { events as allEvents } from './events/page';
+
+const upcomingEvents = allEvents.slice(0, 3);
 
 export default function Home() {
   return (
@@ -28,7 +31,7 @@ export default function Home() {
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Button asChild size="lg" className="font-body">
               <Link href="/events">
-                View Events <ArrowRight className="ml-2 h-5 w-5" />
+                View All Events <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
             <Button asChild size="lg" variant="secondary" className="font-body">
@@ -37,6 +40,116 @@ export default function Home() {
               </Link>
             </Button>
           </div>
+        </div>
+      </section>
+
+      <section className="bg-background py-16 md:py-24">
+        <div className="container grid grid-cols-1 gap-12 md:grid-cols-2 lg:gap-16">
+          <div className="space-y-4">
+            <h2 className="text-3xl font-bold font-headline text-primary">Our Mission</h2>
+            <p className="text-muted-foreground font-body">
+              To be a welcoming Catholic community of disciples, formed by the Gospel, and sent to make Christ known, loved, and served.
+            </p>
+          </div>
+          <div className="space-y-4">
+            <h2 className="text-3xl font-bold font-headline text-primary">Our Vision</h2>
+            <p className="text-muted-foreground font-body">
+              To be a beacon of faith, hope, and love, deeply rooted in the Eucharist, and committed to serving the needs of our parish and the wider community.
+            </p>
+          </div>
+        </div>
+      </section>
+      
+      <section className="bg-secondary/50 py-16 md:py-24">
+        <div className="container">
+          <div className="mb-12 text-center">
+            <h2 className="text-3xl md:text-4xl font-headline">Mass Schedule</h2>
+            <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground font-body">
+              Join us for worship and prayer.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+            <Card className="text-center">
+              <CardHeader>
+                <CardTitle className="font-headline">Weekdays</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-2xl font-bold">7:00 AM</p>
+              </CardContent>
+            </Card>
+            <Card className="text-center">
+              <CardHeader>
+                <CardTitle className="font-headline">Saturday</CardTitle>
+              </CardHeader>
+              <CardContent>
+                 <p className="text-2xl font-bold">7:00 AM</p>
+                 <p className="text-muted-foreground">(Morning Mass)</p>
+              </CardContent>
+            </Card>
+            <Card className="text-center">
+               <CardHeader>
+                <CardTitle className="font-headline">Sunday</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-2xl font-bold">7:00 AM, 9:00 AM, 11:00 AM</p>
+                 <p className="text-muted-foreground">(English & Swahili)</p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+      
+      <section className="py-16 md:py-24">
+        <div className="container">
+          <div className="mb-12 text-center">
+            <h2 className="text-3xl md:text-4xl font-headline">Upcoming Events</h2>
+            <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground font-body">
+              Get involved in the life of our parish.
+            </p>
+          </div>
+          <div className="grid gap-8 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+            {upcomingEvents.map((event, index) => (
+              <Card key={index} className="flex flex-col overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105">
+                <div className="relative h-56 w-full">
+                  <Image src={event.image} alt={event.title} layout="fill" objectFit="cover" data-ai-hint={event.aiHint} />
+                </div>
+                <CardHeader>
+                  <CardTitle className="font-headline text-2xl">{event.title}</CardTitle>
+                </CardHeader>
+                <CardContent className="flex-grow">
+                  <p className="text-muted-foreground font-body mb-4">{event.description}</p>
+                   <div className="space-y-2 text-sm text-foreground">
+                    <div className="flex items-center">
+                      <Calendar className="mr-2 h-4 w-4 text-primary" />
+                      <span>{event.date}</span>
+                    </div>
+                    <div className="flex items-center">
+                      <Clock className="mr-2 h-4 w-4 text-primary" />
+                      <span>{event.time}</span>
+                    </div>
+                  </div>
+                </CardContent>
+                <CardFooter>
+                  <Button asChild variant="outline">
+                    <Link href="/events">
+                      Learn More
+                    </Link>
+                  </Button>
+                </CardFooter>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+      
+      <section className="bg-primary text-primary-foreground py-16 md:py-24">
+        <div className="container text-center">
+           <BookOpen className="mx-auto h-12 w-12 text-primary-foreground" />
+           <h2 className="mt-6 text-3xl font-bold font-headline">Verse of the Day</h2>
+           <blockquote className="mt-4 text-2xl font-light font-body italic">
+             <p>"For where two or three are gathered in my name, there am I among them."</p>
+           </blockquote>
+           <cite className="mt-4 block text-lg font-semibold not-italic">Matthew 18:20</cite>
         </div>
       </section>
 
