@@ -36,7 +36,7 @@ export default function Home() {
 
   return (
     <div className="flex flex-col">
-      <section className="relative h-[60vh] min-h-[400px] w-full">
+      <section className="relative h-[80vh] min-h-[500px] w-full">
         <Image
           src="/kongowea1.jpg"
           alt="Our Lady of Fatima Church"
@@ -45,7 +45,7 @@ export default function Home() {
           className="z-0"
           priority
         />
-        <div className="absolute inset-0 bg-primary/60" />
+        <div className="absolute inset-0 bg-primary/50" />
         <div className="relative z-10 flex h-full flex-col items-center justify-center text-center text-primary-foreground">
           <h1 className="text-4xl font-bold tracking-tight md:text-6xl lg:text-7xl font-headline">
             Our Lady of Fatima Kongowea
