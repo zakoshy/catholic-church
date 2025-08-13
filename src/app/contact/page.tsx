@@ -9,7 +9,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Mail, MapPin, Phone, Clock } from 'lucide-react';
+import { Mail, MapPin, Phone, Clock, Navigation } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 
 const formSchema = z.object({
@@ -51,8 +51,8 @@ export default function ContactPage() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
-        <Card className="shadow-lg">
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-5">
+        <Card className="shadow-lg lg:col-span-2">
           <CardHeader>
             <CardTitle className="font-headline text-3xl">Send us a Message</CardTitle>
             <CardDescription>Fill out the form below and we will get back to you.</CardDescription>
@@ -118,7 +118,7 @@ export default function ContactPage() {
           </CardContent>
         </Card>
         
-        <div className="space-y-8">
+        <div className="space-y-8 lg:col-span-3">
           <Card className="shadow-lg">
              <CardHeader>
               <CardTitle className="font-headline text-3xl">Our Information</CardTitle>
@@ -157,6 +157,45 @@ export default function ContactPage() {
                    <p className="text-muted-foreground">Sunday: 7:00 AM, 9:00 AM, 11:00 AM</p>
                 </div>
               </div>
+              <Separator />
+              <div className="flex items-start gap-4">
+                <Clock className="h-6 w-6 flex-shrink-0 text-primary mt-1" />
+                <div>
+                  <h3 className="font-semibold">Parish Office Hours</h3>
+                  <p className="text-muted-foreground">Monday - Friday: 9:00 AM - 5:00 PM</p>
+                  <p className="text-muted-foreground">Saturday: 9:00 AM - 1:00 PM</p>
+                  <p className="text-muted-foreground">Sunday: Closed</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+           <Card className="shadow-lg">
+            <CardHeader>
+              <CardTitle className="font-headline text-3xl">Find Us on the Map</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="aspect-video w-full overflow-hidden rounded-lg">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3979.932975928666!2d39.672323315263!3d-4.032159997036279!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x184012975b3b728d%3A0x68b6d8a29a50ef4a!2sOur%20Lady%20of%20Fatima%20Catholic%20Church%2C%20Kongowea!5e0!3m2!1sen!2ske!4v1684487802758!5m2!1sen!2ske"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  allowFullScreen={false}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
+              <a
+                href="https://www.google.com/maps/dir/?api=1&destination=Our+Lady+of+Fatima+Kongowea+Catholic+Church,Mombasa"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full"
+              >
+                <Button className="mt-4 w-full" size="lg">
+                  <Navigation className="mr-2 h-5 w-5" />
+                  Get Directions
+                </Button>
+              </a>
             </CardContent>
           </Card>
         </div>
