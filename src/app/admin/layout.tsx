@@ -4,5 +4,9 @@ export default function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return (
+    <div className="bg-muted/40">
+      {children}
+    </div>
+  );
 }

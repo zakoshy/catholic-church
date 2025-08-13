@@ -1,9 +1,8 @@
+
 import type { Metadata } from 'next';
 import { Alegreya, PT_Sans } from 'next/font/google';
 import './globals.css';
 import { cn } from '@/lib/utils';
-import { Header } from '@/components/layout/header';
-import { Footer } from '@/components/layout/footer';
 import { Toaster } from '@/components/ui/toaster';
 
 const fontAlegreya = Alegreya({
@@ -39,11 +38,7 @@ export default function RootLayout({
           fontPtSans.variable
         )}
       >
-        <div className="relative flex min-h-dvh flex-col bg-background">
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </div>
+        {children}
         <Toaster />
       </body>
     </html>
